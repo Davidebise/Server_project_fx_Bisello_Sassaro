@@ -10,28 +10,4 @@ public class Ingrediente {
         nome=n;
         tipologia=t;
     }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public int getIdIngrediente() {
-        return idIngrediente;
-    }
-
-    public String getTipologia() {
-        return tipologia;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public void setIdIngrediente(int idIngrediente) {
-        this.idIngrediente = idIngrediente;
-    }
-
-    public void setTipologia(String tipologia) {
-        this.tipologia = tipologia;
-    }
 }

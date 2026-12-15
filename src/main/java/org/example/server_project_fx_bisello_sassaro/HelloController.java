@@ -1,30 +1,28 @@
 package org.example.server_project_fx_bisello_sassaro;
 
-import javafx.application.Platform;
+import ReteServer.GestoreCucina;
+import ReteServer.RichiestaPairing;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 
-public class HelloController {
+import java.io.IOException;
 
-    @FXML private ListView<Ordine> listaOrdini;
+public class HelloController {  //serve per collegare gli elementi grafici al codice
+
+    @FXML private ListView<RichiestaPairing> listaRichieste;
+    @FXML private Label lblStato;
+
+    private Stage finestraOrdini;
 
     @FXML
-    public void initialize() {
-        System.out.println("initialize avviato, lista = " + listaOrdini);
-
-        new ServerCucina(5000, ordine -> {
-            System.out.println("Arrivato al controller: " + ordine.testo());
-            Platform.runLater(() -> {
-                listaOrdini.getItems().add(ordine);
-                System.out.println("Elementi in lista: " + listaOrdini.getItems().size());
-                System.out.println("Scena: " + listaOrdini.getScene());
-                System.out.println("Dimensioni: " + listaOrdini.getWidth() + " x " + listaOrdini.getHeight());
-                System.out.println("Visibile: " + listaOrdini.isVisible());
-                listaOrdini.setStyle("-fx-border-color: red; -fx-border-width: 4;");
-            });
-        }).avvia();
-
-        Annuncio.avvia();
+    public void initialize() {  //viene chiamato appena carica l'fxml
+        GestoreCucina gestore = GestoreCucina.getInstance();
+        gestore.avvia();
+        listaRichieste.setItems(gestore.getRichieste());
     }
 
     @FXML
@@ -33,18 +31,39 @@ public class HelloController {
     @FXML
     private void rifiuta() { rispondi(false); }
 
-    private void rispondi(boolean accettato) {
-        Ordine o = listaOrdini.getSelectionModel().getSelectedItem();
-        if (o == null) return;
-
-        if (o.testo().startsWith("PAIR_REQ|")) {
-            // richiesta di accoppiamento
-            o.out().println(accettato ? "PAIR_OK" : "PAIR_NO");
-        } else {
-            // ordine normale
-            String esito = accettato ? "ACCETTATO" : "RIFIUTATO";
-            o.out().println(esito + ";" + o.testo());
+    private void rispondi(boolean ok) {
+        RichiestaPairing r = listaRichieste.getSelectionModel().getSelectedItem();//prende la richeista
+        if (r == null) {
+            lblStato.setText("Seleziona prima una richiesta.");
+            return;
         }
-        listaOrdini.getItems().remove(o);
+
+        r.getSessione().setAccoppiato(ok);
+        r.getSessione().inviaRiga(ok ? "PAIR_OK" : "PAIR_NO");
+
+        if (ok) {
+            lblStato.setText("Accoppiato: " + r.getSessione().getNomeTablet());
+        } else {
+            r.getSessione().chiudi();
+            lblStato.setText("Richiesta rifiutata.");
+        }
+        GestoreCucina.getInstance().getRichieste().remove(r);
+    }
+
+    @FXML
+    private void apriOrdini() {  //apre la finestra degli ordini
+        if (finestraOrdini != null && finestraOrdini.isShowing()) {
+            finestraOrdini.toFront();
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ordini.fxml"));
+            finestraOrdini = new Stage();
+            finestraOrdini.setTitle("Ordini");
+            finestraOrdini.setScene(new Scene(loader.load()));
+            finestraOrdini.show();
+        } catch (IOException e) {
+            lblStato.setText("Impossibile aprire gli ordini: " + e.getMessage());
+        }
     }
 }

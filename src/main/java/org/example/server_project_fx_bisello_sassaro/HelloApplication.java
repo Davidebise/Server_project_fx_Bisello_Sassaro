@@ -7,12 +7,11 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class HelloApplication extends Application { //classe predefinita per avviare l'applicazione grafica
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("homepage.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+    public void start(Stage stage) throws IOException { //metodo principale,prende la finestra principale e la avvia
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("homepage.fxml")); //carica la finestra
+        Scene scene = new Scene(fxmlLoader.load(), 900, 620); //setta le dimensioni della scena
         stage.setScene(scene);
         stage.show();
     }
