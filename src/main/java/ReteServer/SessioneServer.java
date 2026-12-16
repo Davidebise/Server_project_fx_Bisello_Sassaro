@@ -10,7 +10,7 @@ import java.io.*;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 
-public class SessioneServer {
+public class SessioneServer {  //classe che gestisce la ricezione e l'invio dei messaggi
 
     private static final Gson GSON = new Gson();
 
@@ -74,7 +74,7 @@ public class SessioneServer {
 
     public Ordine leggiOrdine(String json) {
         try {
-            Ordine o = GSON.fromJson(json, Ordine.class);
+            Ordine o = GSON.fromJson(json, Ordine.class);  //il client mi invia gli ordini via gson
             if (o == null || o.getRigheOrdine() == null || o.getRigheOrdine().isEmpty()) {
                 return null;
             }
