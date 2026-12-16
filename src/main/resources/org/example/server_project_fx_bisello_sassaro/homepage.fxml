@@ -4,27 +4,96 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox fx:id="welcomeText" alignment="TOP_CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="org.example.server_project_fx_bisello_sassaro.HelloController">
+<BorderPane prefHeight="560.0" prefWidth="760.0"
+            style="-fx-background-color: #eef2f6; -fx-font-family: 'Segoe UI', Arial, sans-serif;"
+            xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25"
+            fx:controller="org.example.server_project_fx_bisello_sassaro.HelloController">
+
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
     </padding>
 
-    <Label fx:id="lbl_title" text="Cucina">
-      <font>
-         <Font name="Verdana Bold" size="20.0" />
-      </font></Label>
-   <Button mnemonicParsing="false" onAction="#accetta" text="Accetta" />
-   <Button mnemonicParsing="false" onAction="#rifiuta" text="Rifiuta" />
-   <Label fx:id="lbl_list" alignment="CENTER" text="Ordini">
-      <font>
-         <Font size="14.0" />
-      </font>
-      <VBox.margin>
-         <Insets top="20.0" />
-      </VBox.margin>
-   </Label>
-   <ListView fx:id="listaOrdini" prefHeight="200.0" prefWidth="200.0" />
-</VBox>
+    <!-- HEADER: titolo e stato della cucina -->
+    <top>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label fx:id="lbl_title" text="POSTAZIONE CUCINA"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                    <Label text="Accoppiamento dei tablet di sala tramite Socket"
+                           style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="● CUCINA VISIBILE IN RETE"
+                       style="-fx-background-color: #dcfce7; -fx-text-fill: #166534; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 7 14; -fx-background-radius: 999;"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label fx:id="lblStato" text="In attesa di richieste dai tablet..."
+                   style="-fx-font-size: 13px; -fx-text-fill: #334155;"/>
+        </VBox>
+    </top>
+
+    <!-- CENTRO: richieste di accoppiamento -->
+    <center>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <BorderPane.margin>
+                <Insets top="14.0" bottom="14.0"/>
+            </BorderPane.margin>
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <Label fx:id="lbl_list" text="Richieste di accoppiamento (seleziona e scegli)"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+            <ListView fx:id="listaRichieste" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-size: 13px;"/>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Accetta" onAction="#accetta"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 22; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Button text="Rifiuta" onAction="#rifiuta"
+                        style="-fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-padding: 9 22; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Accetta per abilitare l'invio degli ordini"
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- BASSO: accesso alla gestione ordini -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12;">
+            <padding>
+                <Insets top="12.0" right="16.0" bottom="12.0" left="16.0"/>
+            </padding>
+
+            <Label text="Gli ordini accettati si gestiscono nella schermata dedicata"
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Apri gestione ordini  ➜" onAction="#apriOrdini"
+                    style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 7; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

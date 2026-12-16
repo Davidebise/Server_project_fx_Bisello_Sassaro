@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TreeTableColumn?>
+<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="980.0"
+            style="-fx-background-color: #eef2f6; -fx-font-family: 'Segoe UI', Arial, sans-serif;"
+            xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25"
+            fx:controller="org.example.server_project_fx_bisello_sassaro.OrdiniController">
+
+    <padding>
+        <Insets top="18.0" right="18.0" bottom="18.0" left="18.0"/>
+    </padding>
+
+    <!-- HEADER: titolo ed esito delle azioni -->
+    <top>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label text="GESTIONE ORDINI"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                    <Label text="Ordini ricevuti dai tablet, raggruppati per tavolo"
+                           style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="● IN ASCOLTO"
+                       style="-fx-background-color: #dcfce7; -fx-text-fill: #166534; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 7 14; -fx-background-radius: 999;"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label fx:id="lblEsito" text=" "
+                   style="-fx-font-size: 13px; -fx-text-fill: #334155;"/>
+        </VBox>
+    </top>
+
+    <!-- CENTRO: tabella ordini -->
+    <center>
+        <VBox spacing="12.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #dbe2ea; -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 10, 0, 0, 3);">
+            <BorderPane.margin>
+                <Insets top="14.0" bottom="14.0"/>
+            </BorderPane.margin>
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+
+            <Label text="Ordini ricevuti (seleziona un ordine o un suo piatto)"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+            <TreeTableView fx:id="tabellaOrdini" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: #f8fafc; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-size: 13px;">
+                <columns>
+                    <TreeTableColumn fx:id="colVoce" prefWidth="260.0" sortable="false" text="Tavolo / Ordine / Piatto" />
+                    <TreeTableColumn fx:id="colQuantita" prefWidth="80.0" sortable="false" style="-fx-alignment: CENTER;" text="Quantità" />
+                    <TreeTableColumn fx:id="colPrezzo" prefWidth="100.0" sortable="false" style="-fx-alignment: CENTER-RIGHT;" text="Prezzo unit." />
+                    <TreeTableColumn fx:id="colSubtotale" prefWidth="100.0" sortable="false" style="-fx-alignment: CENTER-RIGHT;" text="Subtotale" />
+                    <TreeTableColumn fx:id="colTablet" prefWidth="130.0" sortable="false" text="Tablet" />
+                    <TreeTableColumn fx:id="colNote" prefWidth="220.0" sortable="false" text="Note" />
+                </columns>
+                <columnResizePolicy>
+                    <TreeTableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TreeTableView>
+
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="Accetta ordine" onAction="#accetta"
+                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 22; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Button text="Rifiuta ordine" onAction="#rifiuta"
+                        style="-fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-padding: 9 22; -fx-background-radius: 7; -fx-cursor: hand;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="La risposta viene inviata al tablet che ha fatto l'ordine"
+                       style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
